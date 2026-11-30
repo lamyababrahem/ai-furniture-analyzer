@@ -1,5 +1,4 @@
-# ai-furniture-analyzer
-A multimodal AI application for furniture image understanding, structured attribute extraction, image captioning, and AI-powered image generation using Vision-Language Models.
+
 # AI Furniture Analyzer
 
 A multimodal AI application that uses Vision-Language Models (VLMs) to analyze furniture images, extract visual attributes, generate descriptions, and experiment with AI-powered image generation.
