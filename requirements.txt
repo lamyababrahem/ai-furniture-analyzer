@@ -1,0 +1,7 @@
+
+google-genai
+pillow
+matplotlib
+numpy
+python-dotenv
+pytest
