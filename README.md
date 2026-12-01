@@ -1,78 +1,70 @@
-
 # AI Furniture Analyzer
 
-A multimodal AI application that uses Vision-Language Models (VLMs) to analyze furniture images, extract visual attributes, generate descriptions, and experiment with AI-powered image generation.
+A small multimodal AI project that uses Vision-Language Models (VLMs) to analyze furniture images: describe them, extract type, color, material and style as JSON, compare prompts, evaluate the results, and generate an image.
 
-## Project Overview
+Full write-up: see [REPORT.md](REPORT.md).
 
-AI Furniture Analyzer explores how multimodal AI models understand visual information and combine image and text inputs to perform furniture analysis.
+## What it does
 
-Given a furniture image, the application aims to:
+1. Describes a furniture image and answers visual questions about it (Gemini).
+2. Extracts type, color, material and style as JSON (SigLIP, open source).
+3. Compares three prompts on the same image.
+4. Evaluates the extracted JSON against expected values.
+5. Generates a furniture image from text (SD-Turbo, open weights).
 
-- Identify furniture types.
-- Extract colors, materials, and styles.
-- Generate natural-language image descriptions.
-- Return structured JSON outputs.
-- Compare different multimodal prompts.
-- Evaluate model outputs for accuracy and hallucinations.
-- Experiment with image generation and editing.
+## Models
 
-## Technologies
+| Task | Model |
+|---|---|
+| Descriptions, VQA, prompt comparison | `gemini-3.5-flash-lite` (Google Gemini API) |
+| Structured JSON | `google/siglip2-base-patch16-224` (Hugging Face) |
+| Image generation | `stabilityai/sd-turbo` (Hugging Face, research/learning license) |
 
-- Python
-- Google Gemini API
-- Vision-Language Models (VLMs)
-- Pillow
-- Google Colab
-- JSON
+## Project structure
 
-## Project Structure
-
-```text
+```
 ai-furniture-analyzer/
 ├── data/
 │   ├── sample_images/
-│   └── outputs/
+│   └── outputs/          # furniture_analysis.json, prompt_comparison.json, generated_chair.png
 ├── notebooks/
+│   └── image_understanding.ipynb
 ├── src/
 ├── tests/
+├── REPORT.md
 ├── README.md
 ├── requirements.txt
 ├── .env.example
 └── .gitignore
 ```
 
-## Learning Objectives
+## Getting started (Google Colab)
 
-This project covers:
+1. Open `notebooks/image_understanding.ipynb` in Google Colab.
+2. Create a Gemini API key in Google AI Studio.
+3. In Colab, open the Secrets panel (key icon), add a secret named `GEMINI_API_KEY`, and turn on notebook access.
+4. Run the cells in order and upload a furniture image when asked.
 
-1. Foundations of Multimodal AI.
-2. Differences between LLMs and VLMs.
-3. Image understanding and Visual Question Answering.
-4. Image captioning and object descriptions.
-5. Structured furniture attribute extraction.
-6. Multimodal prompt engineering.
-7. Image generation and editing.
-8. Evaluation of AI-generated and extracted outputs.
+Never commit your API key to this repository.
 
-## Getting Started
+## Results (one example chair)
 
-The initial experiments are developed using Google Colab.
+- JSON from SigLIP: `{"type": "chair", "color": "beige", "material": "wood", "style": "scandinavian"}`
+- Evaluation score: 2 / 4 (type and material correct; color and style differ from my expected answers).
+- The detailed prompt gave the best description. The basic and strict prompts returned coordinates instead of text.
 
-Install dependencies:
+## Limitations
 
-```bash
-pip install -r requirements.txt
-```
+- Evaluated on one image only.
+- SigLIP can only choose from the labels provided.
+- Gemini image generation had no quota on my key (429), and AI image editing was not completed.
+- Gemini is not open source, and SD-Turbo is not licensed for commercial use.
 
-Configure your Gemini API key using a secure environment variable or Google Colab Secrets.
+## Project status
 
-## Project Status
+Day 6 exercises completed except image editing. Next steps: more test images, better label lists and a working image-editing example.
 
-In development.
+## Learning resources
 
-## Learning Resources
-
-- [Gemini Image Understanding](https://ai.google.dev/gemini-api/docs/image-understanding)
-- [Gemini Image Generation](https://ai.google.dev/gemini-api/docs/image-generation)
-- [OpenAI Images and Vision](https://platform.openai.com/docs/guides/images)
+- Gemini API: Image understanding and image generation documentation
+- OpenAI: Images and Vision guide
